@@ -1,0 +1,37 @@
+<div class="container">
+    <h1>TV Guide</h1>
+
+    <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Ingrese una letra o nombre..."
+            (keyup.enter)="search()">
+        <button (click)="search()">Buscar</button>
+    </div>
+
+    <div class="results-grid">
+        <div *ngFor="let result of searchResults" class="card" [ngClass]="{
+              'gold-bg': (result.show.rating?.average ?? 0) >= 8,
+              'gray-bg': (result.show.rating?.average ?? 0) < 8
+            }">
+
+            <!-- Media: imagen con fallback -->
+            <div class="card-media">
+                <img *ngIf="result.show.image?.medium; else noImage" [src]="result.show.image?.medium"
+                    [alt]="result.show.name" />
+                <ng-template #noImage>
+                    <div class="no-image">Sin imagen</div>
+                </ng-template>
+            </div>
+
+            <div class="card-content">
+                <h3>{{ result.show.name }}</h3>
+                <p>Rating: {{ result.show.rating?.average ?? 'Sin calificar' }}</p>
+
+                <button (click)="toggleWatchlist(result.show)"
+                    [ngClass]="{'btn-remove': isInWatchlist(result.show.id), 'btn-add': !isInWatchlist(result.show.id)}">
+                    {{ isInWatchlist(result.show.id) ? 'Dejar de seguir' : 'Seguir' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<router-outlet></router-outlet>
