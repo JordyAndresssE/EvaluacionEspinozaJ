@@ -1,59 +1,30 @@
-# EvaluacionEspinoza
+# TV Guide: Buscador de Series
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+Evaluación de la materia de Programación Web. Aplicación en Angular que busca series de televisión en la API pública de TVmaze y permite armar una lista de seguimiento guardada en el navegador.
 
-## Development server
+## Funcionalidades
 
-To start a local development server, run:
+- Búsqueda de series por nombre.
+- Tarjetas con imagen y calificación; las series con calificación de 8 o más se destacan.
+- Botón para seguir o dejar de seguir cada serie.
+- Lista de seguimiento guardada en `localStorage` con la clave `mi_watchlist`. Cada elemento guarda el ID, el título con el año de estreno y si es una serie destacada.
 
-```bash
-ng serve
-```
+## Tecnologías
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 20 con renderizado del lado del servidor
+- TypeScript y CSS
+- HttpClient y la API de TVmaze (`https://api.tvmaze.com`)
+- Web Storage API
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Ejecución
 
 ```bash
-ng generate --help
+npm install
+npx ng serve
 ```
 
-## Building
-
-To build the project run:
+La aplicación queda disponible en `http://localhost:4200`. Para generar la versión de producción:
 
 ```bash
-ng build
+npx ng build
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
